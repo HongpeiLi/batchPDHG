@@ -55,11 +55,11 @@ The arguments are the matrix, the objective, the variable bounds and the constra
 number, a 1-D array (shared) or a `(K, length)` array (per problem); `None` means a zero objective or no
 bound. Problems with different matrix values on one pattern take
 `matrix_values=bp.pattern_values(A, [A_1, ..., A_K])`. Parameters such as tolerances and limits are
-keyword arguments; `bp.Parameters.names()` lists them. More in [python/examples](python/examples).
+keyword arguments; `bp.Parameters.names()` lists them. More in [python/examples](https://github.com/Lhongpei/batchPDHG/tree/main/python/examples).
 
 ## C API
 
-[include/batch_pdhg.h](include/batch_pdhg.h) is the C interface, which the Python package calls.
+[include/batch_pdhg.h](https://github.com/Lhongpei/batchPDHG/blob/main/include/batch_pdhg.h) is the C interface, which the Python package calls.
 
 ```bash
 cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=native && cmake --build build -j
@@ -68,5 +68,5 @@ cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=native && cmake --build build -j
 
 ## License
 
-Apache-2.0, see [LICENSE](LICENSE). Some source files are derived from cuPDLPx (Apache-2.0) and say so in
+Apache-2.0, see [LICENSE](https://github.com/Lhongpei/batchPDHG/blob/main/LICENSE). Some source files are derived from cuPDLPx (Apache-2.0) and say so in
 their headers.
