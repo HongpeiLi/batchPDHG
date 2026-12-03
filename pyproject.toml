@@ -1,0 +1,67 @@
+[build-system]
+requires = ["scikit-build-core>=1.1"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "batch-pdhg"
+version = "0.1.0"
+description = "Batched PDHG iterations on the GPU: solve many linear programs at once, then change the data and resume"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+authors = [{ name = "Hongpei Li" }]
+keywords = ["linear programming", "PDLP", "PDHG", "GPU", "CUDA", "batch", "warm start"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: GPU :: NVIDIA CUDA :: 12",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: C",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+dynamic = ["dependencies", "optional-dependencies"]
+
+# numpy and scipy; a wheel built with BATCH_PDHG_WHEEL_CUDA=12 also needs the CUDA libraries of the
+# NVIDIA pip wheels, while a build from source links those of the local CUDA toolkit
+[[tool.dynamic-metadata]]
+provider = { path = "python", module = "metadata_provider" }
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+cmake.version = ">=3.24"
+cmake.build-type = "Release"
+wheel.packages = ["python/batch_pdhg"]
+wheel.py-api = "py3"
+install.components = ["python"]
+sdist.inclusion-mode = "explicit"
+sdist.include = [
+  ".clang-format",
+  "CMakeLists.txt",
+  "LICENSE",
+  "README.md",
+  "pyproject.toml",
+  "include/**",
+  "internal/**",
+  "src/**",
+  "test/**",
+  "python/metadata_provider.py",
+  "python/batch_pdhg/**",
+  "python/examples/**",
+  "python/tests/**",
+]
+sdist.exclude = ["__pycache__/"]
+
+[tool.scikit-build.cmake.define]
+BATCH_PDHG_BUILD_PYTHON = "ON"
+BATCH_PDHG_BUILD_TESTS = "OFF"
+
+[[tool.scikit-build.overrides]]
+if.env.BATCH_PDHG_WHEEL_CUDA = "^12"
+inherit.cmake.define = "append"
+cmake.define.BATCH_PDHG_PYTHON_PIP_CUDA = "12"
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+addopts = "-ra"

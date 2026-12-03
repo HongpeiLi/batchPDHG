@@ -1,0 +1,23 @@
+name: Format
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clang-format:
+    name: clang-format
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DoozyX/clang-format-lint-action@v0.20
+        with:
+          source: "."
+          extensions: "h,c,cu"
+          clangFormatVersion: 20

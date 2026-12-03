@@ -1,0 +1,130 @@
+name: Wheels
+
+# Wheels and sdist on pull requests and by hand; on a published release also the upload to PyPI
+# (trusted publishing: register this workflow and the environment "pypi" on pypi.org first).
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wheels-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  wheels:
+    name: wheel (CUDA 12, x86_64)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      # the library is loaded with ctypes, so one py3-none wheel serves every Python version
+      - uses: pypa/cibuildwheel@v4.3.5
+        with:
+          output-dir: wheelhouse
+        env:
+          CIBW_BUILD: cp312-manylinux_x86_64
+          CIBW_MANYLINUX_X86_64_IMAGE: manylinux_2_28
+          CIBW_BEFORE_ALL_LINUX: >
+            dnf install -y dnf-plugins-core &&
+            dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel8/x86_64/cuda-rhel8.repo &&
+            dnf install -y cuda-minimal-build-12-9 libcublas-devel-12-9 libcusparse-devel-12-9 libnvjitlink-devel-12-9
+          CIBW_ENVIRONMENT_LINUX: >
+            PATH=/usr/local/cuda-12.9/bin:$PATH
+            CUDAToolkit_ROOT=/usr/local/cuda-12.9
+            BATCH_PDHG_WHEEL_CUDA=12
+            CMAKE_BUILD_PARALLEL_LEVEL=4
+          # the CUDA libraries come from the NVIDIA pip wheels the package depends on
+          CIBW_REPAIR_WHEEL_COMMAND_LINUX: >
+            auditwheel repair -w {dest_dir} {wheel}
+            --exclude 'libcudart.so.*'
+            --exclude 'libcublas.so.*'
+            --exclude 'libcublasLt.so.*'
+            --exclude 'libcusparse.so.*'
+            --exclude 'libnvJitLink.so.*'
+          # no GPU on the runner: the library must load and answer without one
+          CIBW_TEST_COMMAND: >
+            python -c "import batch_pdhg as bp; bp.Parameters().validate(); print(bp.__version__, bp.device_count(), 'GPUs')"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheels
+          path: wheelhouse/*.whl
+          if-no-files-found: error
+
+  sdist:
+    name: sdist
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Check the release version
+        if: github.event_name == 'release'
+        run: |
+          python - <<'PY'
+          import os
+          import tomllib
+
+          version = tomllib.load(open("pyproject.toml", "rb"))["project"]["version"]
+          tag = os.environ["GITHUB_REF_NAME"].removeprefix("v")
+          if version != tag:
+              raise SystemExit(f"pyproject.toml has version {version}, the release tag {tag}")
+          PY
+
+      - name: Build sdist
+        run: pipx run build --sdist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  publish-testpypi:
+    name: Publish to TestPyPI
+    if: github.event_name == 'workflow_dispatch'
+    needs: [wheels, sdist]
+    runs-on: ubuntu-24.04
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/batch-pdhg/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true
+
+  publish-pypi:
+    name: Publish to PyPI
+    if: github.event_name == 'release'
+    needs: [wheels, sdist]
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/batch-pdhg/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: pypa/gh-action-pypi-publish@v1.14.3
