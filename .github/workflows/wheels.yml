@@ -1,7 +1,7 @@
 name: Wheels
 
-# Wheels and sdist on pull requests and by hand; on a published release also the upload to PyPI
-# (trusted publishing: register this workflow and the environment "pypi" on pypi.org first).
+# Wheels and sdist on pull requests and by hand (as run artifacts); on a published release also the
+# upload to PyPI (trusted publishing: register this workflow and the environment "pypi" on pypi.org).
 
 on:
   pull_request:
@@ -89,27 +89,6 @@ jobs:
           name: sdist
           path: dist/*.tar.gz
           if-no-files-found: error
-
-  publish-testpypi:
-    name: Publish to TestPyPI
-    if: github.event_name == 'workflow_dispatch'
-    needs: [wheels, sdist]
-    runs-on: ubuntu-24.04
-    environment:
-      name: testpypi
-      url: https://test.pypi.org/project/batch-pdhg/
-    permissions:
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          path: dist
-          merge-multiple: true
-
-      - uses: pypa/gh-action-pypi-publish@v1.14.3
-        with:
-          repository-url: https://test.pypi.org/legacy/
-          skip-existing: true
 
   publish-pypi:
     name: Publish to PyPI
