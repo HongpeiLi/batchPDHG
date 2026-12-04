@@ -66,6 +66,20 @@ cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=native && cmake --build build -j
 ./build/test_batch_pdhg
 ```
 
+## Citation
+
+If you use batchPDHG, please cite it ([CITATION.cff](https://github.com/Lhongpei/batchPDHG/blob/main/CITATION.cff)):
+
+```bibtex
+@software{li2026batchpdhg,
+  author  = {Li, Hongpei},
+  title   = {{batchPDHG}: Batched {PDHG} Iterations on the {GPU}},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/Lhongpei/batchPDHG}
+}
+```
+
 ## License
 
 Apache-2.0, see [LICENSE](https://github.com/Lhongpei/batchPDHG/blob/main/LICENSE). Some source files are derived from cuPDLPx (Apache-2.0) and say so in

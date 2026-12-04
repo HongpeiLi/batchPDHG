@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use batchPDHG, please cite it as below."
+type: software
+title: "batchPDHG: Batched PDHG Iterations on the GPU"
+abstract: >-
+  batchPDHG solves a batch of linear programs that share one sparsity pattern with PDHG on a GPU.
+  The solver stays alive between calls: objectives, bounds and starting points can be updated, and
+  the iterations resumed or run in chunks under user control.
+authors:
+  - family-names: Li
+    given-names: Hongpei
+version: 0.1.0
+date-released: "2026-12-03"
+license: Apache-2.0
+repository-code: "https://github.com/Lhongpei/batchPDHG"
+url: "https://github.com/Lhongpei/batchPDHG"
+keywords:
+  - linear programming
+  - PDHG
+  - PDLP
+  - GPU
+  - CUDA
+  - batch

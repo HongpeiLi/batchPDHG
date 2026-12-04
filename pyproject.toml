@@ -43,6 +43,7 @@ install.components = ["python"]
 sdist.inclusion-mode = "explicit"
 sdist.include = [
   ".clang-format",
+  "CITATION.cff",
   "CMakeLists.txt",
   "LICENSE",
   "README.md",
