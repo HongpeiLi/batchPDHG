@@ -82,5 +82,5 @@ If you use batchPDHG, please cite it ([CITATION.cff](https://github.com/Lhongpei
 
 ## License
 
-Apache-2.0, see [LICENSE](https://github.com/Lhongpei/batchPDHG/blob/main/LICENSE). Some source files are derived from cuPDLPx (Apache-2.0) and say so in
+Apache-2.0, see [LICENSE](https://github.com/HongpeiLi/batchPDHG/blob/main/LICENSE). Some source files are derived from cuPDLPx (Apache-2.0) and say so in
 their headers.
