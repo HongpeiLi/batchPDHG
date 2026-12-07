@@ -55,11 +55,11 @@ The arguments are the matrix, the objective, the variable bounds and the constra
 number, a 1-D array (shared) or a `(K, length)` array (per problem); `None` means a zero objective or no
 bound. Problems with different matrix values on one pattern take
 `matrix_values=bp.pattern_values(A, [A_1, ..., A_K])`. Parameters such as tolerances and limits are
-keyword arguments; `bp.Parameters.names()` lists them. More in [python/examples](https://github.com/Lhongpei/batchPDHG/tree/main/python/examples).
+keyword arguments; `bp.Parameters.names()` lists them. More in [python/examples](https://github.com/HongpeiLi/batchPDHG/tree/main/python/examples).
 
 ## C API
 
-[include/batch_pdhg.h](https://github.com/Lhongpei/batchPDHG/blob/main/include/batch_pdhg.h) is the C interface, which the Python package calls.
+[include/batch_pdhg.h](https://github.com/HongpeiLi/batchPDHG/blob/main/include/batch_pdhg.h) is the C interface, which the Python package calls.
 
 ```bash
 cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=native && cmake --build build -j
@@ -68,7 +68,7 @@ cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=native && cmake --build build -j
 
 ## Citation
 
-If you use batchPDHG, please cite it ([CITATION.cff](https://github.com/Lhongpei/batchPDHG/blob/main/CITATION.cff)):
+If you use batchPDHG, please cite it ([CITATION.cff](https://github.com/HongpeiLi/batchPDHG/blob/main/CITATION.cff)):
 
 ```bibtex
 @software{li2026batchpdhg,
@@ -76,7 +76,7 @@ If you use batchPDHG, please cite it ([CITATION.cff](https://github.com/Lhongpei
   title   = {{batchPDHG}: Batched {PDHG} Iterations on the {GPU}},
   year    = {2026},
   version = {0.1.0},
-  url     = {https://github.com/Lhongpei/batchPDHG}
+  url     = {https://github.com/HongpeiLi/batchPDHG}
 }
 ```
 
