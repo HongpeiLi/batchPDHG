@@ -12,8 +12,8 @@ authors:
 version: 0.1.0
 date-released: "2026-12-03"
 license: Apache-2.0
-repository-code: "https://github.com/Lhongpei/batchPDHG"
-url: "https://github.com/Lhongpei/batchPDHG"
+repository-code: "https://github.com/HongpeiLi/batchPDHG"
+url: "https://github.com/HongpeiLi/batchPDHG"
 keywords:
   - linear programming
   - PDHG

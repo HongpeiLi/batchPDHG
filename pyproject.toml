@@ -24,9 +24,9 @@ classifiers = [
 dynamic = ["dependencies", "optional-dependencies"]
 
 [project.urls]
-Homepage = "https://github.com/Lhongpei/batchPDHG"
-Repository = "https://github.com/Lhongpei/batchPDHG"
-Issues = "https://github.com/Lhongpei/batchPDHG/issues"
+Homepage = "https://github.com/HongpeiLi/batchPDHG"
+Repository = "https://github.com/HongpeiLi/batchPDHG"
+Issues = "https://github.com/HongpeiLi/batchPDHG/issues"
 
 # numpy and scipy; a wheel built with BATCH_PDHG_WHEEL_CUDA=12 also needs the CUDA libraries of the
 # NVIDIA pip wheels, while a build from source links those of the local CUDA toolkit
